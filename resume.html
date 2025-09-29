@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root 
+        {
+            --accent-color-light: #6C63FF;
+            --accent-color-translucent-light: rgba(108, 99, 255, 0.15);
+            --bg-image-light: linear-gradient(120deg, #eacdd7 0%, #cdd6e8 100%);
+            --widget-bg-light: rgba(255, 255, 255, 0.45);
+            --widget-border-light: rgba(255, 255, 255, 0.7);
+            --header-bg-light: rgba(255, 255, 255, 0.35);
+            --text-color-light: #2c3e50;
+            --shadow-light: 0 8px 32px 0 rgba(108, 99, 255, 0.1);
+            --header-shadow-light: 0 3px 25px -5px rgba(108, 99, 255, 0.15);
+            
+            --bg-image: var(--bg-image-light);
+            --widget-bg: var(--widget-bg-light);
+            --widget-border-color: var(--widget-border-light);
+            --header-bg: var(--header-bg-light);
+            --text-color: var(--text-color-light);
+            --accent-color: var(--accent-color-light);
+            --nav-link-color: var(--text-color-light);
+            --nav-link-hover-bg: rgba(255, 255, 255, 0.2);
+            --box-shadow: var(--shadow-light);
+            --header-shadow: var(--header-shadow-light);
+        }
+
+        body.dark-mode 
+        {
+            --accent-color-dark: #8B84FF;
+            --bg-image-dark: linear-gradient(120deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            --widget-bg-dark: rgba(20, 25, 30, 0.45);
+            --widget-border-dark: rgba(255, 255, 255, 0.15);
+            --header-bg-dark: rgba(20, 25, 30, 0.35);
+            --text-color-dark: #ecf0f1;
+            --shadow-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --header-shadow-dark: 0 3px 25px -5px rgba(0, 0, 0, 0.25);
+
+            --bg-image: var(--bg-image-dark);
+            --widget-bg: var(--widget-bg-dark);
+            --widget-border-color: var(--widget-border-dark);
+            --header-bg: var(--header-bg-dark);
+            --text-color: var(--text-color-dark);
+            --accent-color: var(--accent-color-dark);
+            --nav-link-color: var(--text-color-dark);
+            --nav-link-hover-bg: rgba(0, 0, 0, 0.2);
+            --box-shadow: var(--shadow-dark);
+            --header-shadow: var(--header-shadow-dark);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body 
+        {
+            font-family: 'Poppins', 'Segoe UI', 'Roboto', sans-serif;
+            background-image: var(--bg-image);
+            color: var(--text-color);
+            transition: background-image 0.5s, color 0.5s;
+            background-attachment: fixed;
+            padding-top: 80px;
+            padding-left: 20px;
+            padding-right: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .glass 
+        {
+            background: var(--widget-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--widget-border-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 16px;
+            transition: background 0.3s, border 0.3s, box-shadow 0.3s;
+        }
+        
+        header 
+        {
+            padding: 0 10px 0 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--header-shadow);
+            border-radius: 16px;
+            border: 1px solid var(--widget-border-color);
+        }
+
+        .logo 
+        {
+            width: 45px;
+            height: 45px;
+            position: relative;
+            background-color: white;
+            border-radius: 50%;
+            border: 2px solid var(--widget-border-color);
+            flex-shrink: 0;
+        }
+
+        .logo img 
+        {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        header nav 
+        {
+            margin: 0 20px;
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        header nav a 
+        {
+            color: var(--nav-link-color);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        header nav a:hover 
+        {
+            background-color: var(--nav-link-hover-bg);
+            color: var(--accent-color);
+        }
+        
+        .resume-content 
+        {
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: var(--widget-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--widget-border-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 16px;
+        }
+
+        .resume-content h1 
+        {
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-size: 2.5em;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .resume-content section { margin-bottom: 30px; }
+        .resume-content section:last-of-type { margin-bottom: 0; }
+
+        .resume-content h2 
+        {
+            color: var(--text-color);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 8px;
+        }
+
+        .resume-content p 
+        {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .resume-content p:last-child { margin-bottom: 0; }
+
+        .resume-content ul 
+        {
+            list-style: none;
+            padding-left: 0;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        .resume-content ul li 
+        {
+            margin-bottom: 5px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .resume-content ul li::before 
+        {
+            content: '•';
+            color: var(--accent-color);
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        @media (max-width: 768px) {
+            body { padding-top: 80px; padding-left: 10px; padding-right: 10px; }
+            .resume-content { margin-top: 20px; margin-bottom: 20px; padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="resume.html">Resume</a>
+            <a href="project1.html">Project 1</a>
+            <a href="project2.html">Project 2</a>
+        </nav>
+    </header>
+
+    <main class="resume-content glass">
+        <h1>Resume</h1>
+
+        <section>
+            <div style="text-align: center;">
+                <img src="https://avatars.githubusercontent.com/u/60858379?s=400&u=d0b40a900ce83f87aff357e671495f38eb6ed142&v=4"
+                    alt="Roger Jesus Fleitas"
+                    style="width:140px; height:140px; border-radius:50%; object-fit:cover; margin-bottom:15px; box-shadow:0 4px 16px rgba(0,0,0,0.12); border:3px solid var(--accent-color);">
+                <h2 style="border-bottom: none; padding-bottom: 0;">Roger Jesus Fleitas</h2>
+            </div>
+
+            <div style="text-align: center; margin-top: 0.5em;">
+                <span style="display: block;">ro158207@ucf.edu</span>
+                <a href="https://www.linkedin.com/in/rogerfleitas" style="display: block; margin-top: 0.2em;">LinkedIn</a>
+            </div>
+            <div style="max-width: 650px; margin: 24px auto 0 auto;">
+                <blockquote style="margin: 0; padding: 1.2em 2em; background: var(--widget-bg); border-left: 5px solid var(--accent-color); border-radius: 12px; box-shadow: 0 2px 12px rgba(108,99,255,0.07); font-size: 1.13em; color: var(--text-color); font-style: italic; text-align: center;">
+                    Motivated and detail-oriented IT senior student with hands-on experience in software engineering, network services, and technical support. Seeking to grow my knowledge in various computing adjacent industries, including but not limited to Cybersecurity and Software Development, and gaining professional experience while also delivering innovative and efficient solutions for high level problems and projects.
+                </blockquote>
+            </div>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+
+            <div class="edu-entry" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5em;">
+                <div>
+                    <strong>Palm Beach State College</strong><br>
+                    <em>A.A., Computer Science — 3.69 GPA</em>
+                    <ul style="margin: 0.2em 0 0 1.2em;">
+                        <li>Dean’s List</li>
+                    </ul>
+                </div>
+                <div style="text-align: right; min-width: 180px;">
+                    <span>Aug 2020 – May 2021</span><br>
+                    <span style="font-style: italic;">West Palm Beach, FL</span>
+                </div>
+            </div>
+
+            <div class="edu-entry" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5em;">
+                <div>
+                    <strong>University of Central Florida</strong><br>
+                    <em>B.S., Information Technology, Computer Science Minor — 3.53 GPA</em>
+                    <ul style="margin: 0.2em 0 0 1.2em;">
+                        <li>NSF Flit-GAP Scholarship Recipient, Dean’s List</li>
+                    </ul>
+                </div>
+                <div style="text-align: right; min-width: 180px;">
+                    <span>Aug 2022 — Present</span><br>
+                    <span style="font-style: italic;">Orlando, FL</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Skills</h2>
+            <ul style="margin-top: 0.5em;">
+                <li>
+                    <strong>Programming:</strong> C, Java, C#, Python
+                </li>
+                <li>
+                    <strong>Tools:</strong> GitHub, Visual Studio, VSCode, Eclipse, Thonny, IntelliJ, Amazon Web Services, Blender, Unity Editor, Cisco Packet Tracer, Cisco Modeling Labs, SecureCRT
+                </li>
+                <li>
+                    <strong>Hardware:</strong> PC Assembly, Breadboards, PCBs, Cisco Switches, Cisco Routers, RJ45 Cables
+                </li>
+                <li>
+                    <strong>Professional:</strong> Confluence, Slack, Element, Jira, Excel, PowerPoint, Windows, MacOS, Linux
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Professional Experience</h2>
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <strong>Microsoft — Nuance Communications</strong><br>
+                    <em>Service Administrator</em>
+                </div>
+                <div style="text-align: right; min-width: 180px;">
+                    <span>Oct 2021 — Nov 2022</span><br>
+                    <span style="font-style: italic;">Remote</span>
+                </div>
+            </div>
+            <ul>
+                <li>Represented various hospitals and organizations as a third-party representative and assist patients with operating MyChart, a program used for medical records and virtual visits.</li>
+                <li>Provided IT support with navigating MyChart, activating accounts, setting up username/passwords, and managing patient records in accordance with HIPAA.</li>
+            </ul>
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 1.5em;">
+                <div>
+                    <strong>Eccalon — NSF X-Force Internship</strong><br>
+                    <em>Software Engineering Intern</em>
+                </div>
+                <div style="text-align: right; min-width: 180px;">
+                    <span>Jun 2023 — Aug 2023</span><br>
+                    <span style="font-style: italic;">Remote</span>
+                </div>
+            </div>
+            <ul>
+                <li>Worked with a team during my internship with Eccalon to create a “Common Operating Picture” (COP), a multiplatform web-based API and tool primarily created with Java.</li>
+                <li>Assisted in launch operations, relaying important information such as runway blockades, schedule coordination with separate launch sites on Patrick Space Force Base/Cape Canaveral.</li>
+            </ul>
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 1.5em;">
+                <div>
+                    <strong>Target Corporation</strong><br>
+                    <em>Tech Consultant</em>
+                </div>
+                <div style="text-align: right; min-width: 180px;">
+                    <span>Sep 2018 — Mar 2021</span><br>
+                    <span style="font-style: italic;">West Palm Beach, FL</span>
+                </div>
+            </div>
+            <ul>
+                <li>Assist and inform customers about various tech products while also driving tech sales.</li>
+                <li>Fix customer's equipment such as computers, phones, cameras, tablets and accessories.</li>
+            </ul>
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 1.5em;">
+                <div>
+                    <strong>UCF IT</strong><br>
+                    <em>Network Services Intern</em>
+                </div>
+                <div style="text-align: right; min-width: 180px;">
+                    <span>May 2025 — Aug 2025</span><br>
+                    <span style="font-style: italic;">Orlando, FL</span>
+                </div>
+            </div>
+            <ul>
+                <li>Monitored campus networks using various tools, assisted in completing service tickets, completed RJ45 patches to troubleshoot connectivity issues, installed and maintained core and distribution switches across various buildings on and off campus.</li>
+                <li>Completed lifecycle management projects which involved documenting and mapping current network topology and gained experience with Cisco CLI through router and switch setups. Assisted in network topology creation through software such as Cisco Packet Tracer and Cisco Modeling Labs.</li>
+                <li>Created and maintained various knowledge base articles for software used in offices and dorms.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <strong>Treasures of the Inca</strong>
+                    <span style="font-weight: normal;">(Lead Developer)</span>
+                </div>
+                <div style="text-align: right; min-width: 220px;">
+                    <span>August 2023 – December 2023</span>
+                </div>
+            </div>
+            <ul>
+                <li>
+                    Utilized C# to write essential game functions, including movement, combat, stealth, and item interactions. Assisted in creation of the environment using Blender.
+                </li>
+                <li>
+                    Utilized Unity Editor’s built-in library of functions to create an advanced AI with multiple finite states, decision making through decision tree algorithms, and multiple binary flags to set its state.
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

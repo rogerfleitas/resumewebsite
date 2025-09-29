@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root 
+        {
+            --accent-color-light: #6C63FF;
+            --accent-color-translucent-light: rgba(108, 99, 255, 0.15);
+            --bg-image-light: linear-gradient(120deg, #eacdd7 0%, #cdd6e8 100%);
+            --widget-bg-light: rgba(255, 255, 255, 0.45);
+            --widget-border-light: rgba(255, 255, 255, 0.7);
+            --header-bg-light: rgba(255, 255, 255, 0.35);
+            --text-color-light: #2c3e50;
+            --shadow-light: 0 8px 32px 0 rgba(108, 99, 255, 0.1);
+            --header-shadow-light: 0 3px 25px -5px rgba(108, 99, 255, 0.15);
+            
+            --bg-image: var(--bg-image-light);
+            --widget-bg: var(--widget-bg-light);
+            --widget-border-color: var(--widget-border-light);
+            --header-bg: var(--header-bg-light);
+            --text-color: var(--text-color-light);
+            --accent-color: var(--accent-color-light);
+            --nav-link-color: var(--text-color-light);
+            --nav-link-hover-bg: rgba(255, 255, 255, 0.2);
+            --box-shadow: var(--shadow-light);
+            --header-shadow: var(--header-shadow-light);
+        }
+
+        body.dark-mode 
+        {
+            --accent-color-dark: #8B84FF;
+            --bg-image-dark: linear-gradient(120deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            --widget-bg-dark: rgba(20, 25, 30, 0.45);
+            --widget-border-dark: rgba(255, 255, 255, 0.15);
+            --header-bg-dark: rgba(20, 25, 30, 0.35);
+            --text-color-dark: #ecf0f1;
+            --shadow-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --header-shadow-dark: 0 3px 25px -5px rgba(0, 0, 0, 0.25);
+
+            --bg-image: var(--bg-image-dark);
+            --widget-bg: var(--widget-bg-dark);
+            --widget-border-color: var(--widget-border-dark);
+            --header-bg: var(--header-bg-dark);
+            --text-color: var(--text-color-dark);
+            --accent-color: var(--accent-color-dark);
+            --nav-link-color: var(--text-color-dark);
+            --nav-link-hover-bg: rgba(0, 0, 0, 0.2);
+            --box-shadow: var(--shadow-dark);
+            --header-shadow: var(--header-shadow-dark);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body 
+        {
+            font-family: 'Poppins', 'Segoe UI', 'Roboto', sans-serif;
+            background-image: var(--bg-image);
+            color: var(--text-color);
+            transition: background-image 0.5s, color 0.5s;
+            background-attachment: fixed;
+            padding-top: 80px;
+            padding-left: 20px;
+            padding-right: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .glass 
+        {
+            background: var(--widget-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--widget-border-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 16px;
+            transition: background 0.3s, border 0.3s, box-shadow 0.3s;
+        }
+        
+        header 
+        {
+            padding: 0 10px 0 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--header-shadow);
+            border-radius: 16px;
+            border: 1px solid var(--widget-border-color);
+        }
+
+        .logo 
+        {
+            width: 45px;
+            height: 45px;
+            position: relative;
+            background-color: white;
+            border-radius: 50%;
+            border: 2px solid var(--widget-border-color);
+            flex-shrink: 0;
+        }
+
+        .logo img 
+        {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        header nav 
+        {
+            margin: 0 20px;
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        header nav a 
+        {
+            color: var(--nav-link-color);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        header nav a:hover 
+        {
+            background-color: var(--nav-link-hover-bg);
+            color: var(--accent-color);
+        }
+        
+        .resume-content 
+        {
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: var(--widget-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--widget-border-color);
+            box-shadow: var(--box-shadow);
+            border-radius: 16px;
+        }
+
+        .resume-content h1 
+        {
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-size: 2.5em;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .resume-content section { margin-bottom: 30px; }
+        .resume-content section:last-of-type { margin-bottom: 0; }
+
+        .resume-content h2 
+        {
+            color: var(--text-color);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 8px;
+        }
+
+        .resume-content p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .resume-content p:last-child { margin-bottom: 0; }
+
+        .resume-content ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        .resume-content ul li 
+        {
+            margin-bottom: 5px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .resume-content ul li::before 
+        {
+            content: '•';
+            color: var(--accent-color);
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        @media (max-width: 768px) 
+        {
+            body { padding-top: 80px; padding-left: 10px; padding-right: 10px; }
+            .resume-content { margin-top: 20px; margin-bottom: 20px; padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="resume.html">Resume</a>
+            <a href="project1.html">Project 1</a>
+            <a href="project2.html">Project 2</a>
+        </nav>
+    </header>
+
+    <main class="resume-content glass">
+        <h1>Project 2</h1>
+        <div style="text-align: center;"><h2>Student Wellness Planner</h2></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 2em; margin: 2em 0;">
+            <div style="width: 100%; max-width: 420px; text-align: center;">
+                <img src="project2.png" alt="Project Image 1" style="width: 100%; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.10); margin-bottom: 0.5em;">
+            </div>
+            <p>This project involved a team of four students including myself creating a student planner website where they can manage important tasks, set reminders for their daily activities, and track their wellness goals. Our goal was to create an intuitive and user-friendly platform that supports students in maintaining a balanced and healthy lifestyle.</p>
+            <p>Skills learned from the project including using HTML and CSS, as well as learning how to manage databases and implement responsive design. The skills I learned from this project also helped me in creating this resume site!</p>
+        </div>
+    </main>
+</body>
+</html>
